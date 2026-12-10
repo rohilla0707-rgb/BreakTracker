@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Break Manager – Login</title><link rel="stylesheet" href="style.css"></head>
+<body class="login-body"><form id="f" class="login-card">
+<h1>⏱ Break Manager</h1><p class="muted">Sign in with your username and password</p>
+<label>Username<input id="u" required autocomplete="username"></label>
+<label>Password<input id="p" type="password" required autocomplete="current-password"></label>
+<p id="err" class="err"></p><button class="btn primary" id="go">Sign in</button></form>
+<script type="module">
+import {sb,$} from './js/common.js';
+async function route(){
+  const {data:{session}}=await sb.auth.getSession(); if(!session)return;
+  const {data:p}=await sb.from('profiles').select('role,is_active').eq('id',session.user.id).single();
+  if(!p||!p.is_active){await sb.auth.signOut();$('#err').textContent='Account is inactive.';return}
+  location.href=p.role==='admin'?'admin.html':'employee.html';
+}
+$('#f').onsubmit=async e=>{e.preventDefault();$('#err').textContent='';$('#go').disabled=true;
+  const u=$('#u').value.trim().toLowerCase(),email=u.includes('@')?u:u+'@employee.local';
+  const {error}=await sb.auth.signInWithPassword({email,password:$('#p').value});
+  $('#go').disabled=false;
+  if(error)return $('#err').textContent='Invalid username or password.';
+  route();};
+route();
+</script></body></html>

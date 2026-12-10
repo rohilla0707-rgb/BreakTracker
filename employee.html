@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Employee Dashboard</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="layout">
+<aside class="side"><h2>⏱ Break Manager</h2><nav><a class="on">My Dashboard</a></nav>
+<div class="side-foot"><div id="who" class="muted"></div><button id="out" class="btn danger">Logout (end shift)</button></div></aside>
+<main>
+<h1>My Dashboard</h1>
+<div class="cards">
+ <div class="card"><span class="muted">Current status</span><div id="st" class="big"></div></div>
+ <div class="card"><span class="muted">Time in status</span><div id="tm" class="big mono">00:00:00</div></div>
+ <div class="card"><span class="muted">Shift login</span><div id="li" class="big sm"></div></div>
+ <div class="card"><span class="muted">Shift duration</span><div id="sh" class="big mono">00:00:00</div></div>
+</div>
+<h3>Change status</h3><div id="btns" class="btns"></div>
+<h3>Today's breaks (this shift)</h3>
+<div class="tablewrap"><table><thead><tr><th>Type</th><th>Start</th><th>End</th><th>Duration</th></tr></thead><tbody id="hist"></tbody></table></div>
+</main></div>
+<script type="module" src="js/employee.js"></script></body></html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="layout">
+<aside class="side"><h2>⏱ Admin</h2>
+<nav id="nav"><a data-v="live" class="on">Live Monitor</a><a data-v="emps">Employees</a><a data-v="types">Break Types</a><a data-v="rep">Reports</a></nav>
+<div class="side-foot"><div id="who" class="muted"></div><button id="out" class="btn">Logout</button></div></aside>
+<main>
+<section id="live"><h1>Live Monitor</h1>
+ <div class="cards"><div class="card"><span class="muted">Total employees</span><div id="s-t" class="big">0</div></div>
+ <div class="card"><span class="muted">Active</span><div id="s-a" class="big g">0</div></div>
+ <div class="card"><span class="muted">On break</span><div id="s-b" class="big o">0</div></div>
+ <div class="card"><span class="muted">Logged out</span><div id="s-o" class="big x">0</div></div></div>
+ <div class="tablewrap"><table><thead><tr><th>Employee</th><th>Status</th><th>Break type</th><th>Break start</th><th>Elapsed</th></tr></thead><tbody id="lv"></tbody></table></div></section>
+<section id="emps" hidden><h1>Employees</h1><button class="btn primary" id="addE">+ New employee</button>
+ <div class="tablewrap"><table><thead><tr><th>Name</th><th>Username</th><th>Active</th><th></th></tr></thead><tbody id="el"></tbody></table></div></section>
+<section id="types" hidden><h1>Break Types</h1>
+ <form id="tf" class="row"><input id="tn" placeholder="New break type" required><button class="btn primary">Add</button></form>
+ <div class="tablewrap"><table><thead><tr><th>Name</th><th></th></tr></thead><tbody id="tl"></tbody></table></div></section>
+<section id="rep" hidden><h1>Reports</h1>
+ <div class="row filters">
+  <select id="rp"><option value="day">Daily (today)</option><option value="week">Weekly (this week)</option><option value="month">Monthly (this month)</option><option value="custom">Custom range</option></select>
+  <input type="date" id="rf"><input type="date" id="rt"><select id="re"><option value="">All employees</option></select>
+  <button class="btn primary" id="run">Run</button><button class="btn" id="csv">Export CSV</button></div>
+ <p id="rsum" class="muted"></p>
+ <div class="tablewrap"><table><thead id="rh"></thead><tbody id="rb"></tbody></table></div></section>
+</main></div>
+<dialog id="dlg"><form id="ef" method="dialog"><h3 id="dt">Employee</h3>
+ <label>Full name<input id="fn" required></label><label>Username<input id="fu" required></label>
+ <label>Password<input id="fp" type="password" placeholder=""></label>
+ <label class="chk"><input type="checkbox" id="fa" checked> Active</label>
+ <div class="row"><button class="btn primary" id="sv" type="button">Save</button><button class="btn" value="x">Cancel</button></div></form></dialog>
+<script type="module" src="js/admin.js"></script></body></html>
